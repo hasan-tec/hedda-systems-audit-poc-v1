@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hedda AI | Professional Drafting Auditor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .terminal { background: #0f172a; color: #38bdf8; font-family: 'Fira Code', monospace; }
+        .log-entry { margin-bottom: 4px; border-left: 2px solid #334155; padding-left: 8px; }
+        .success { color: #4ade80; }
+        .warning { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+    <nav class="bg-white border-b p-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold">H</div>
+            <h1 class="font-bold text-xl tracking-tight">HEDDA <span class="text-indigo-600">ARCH-AI</span></h1>
+        </div>
+        <div class="flex gap-4 text-xs font-medium text-slate-500">
+            <span>MODEL: GEMINI 1.5 PRO</span>
+            <span>DATA: MULTIMODAL RAG</span>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-6 grid grid-cols-12 gap-6">
+        
+        <div class="col-span-4 space-y-6">
+            <div class="bg-white p-5 rounded-lg border shadow-sm">
+                <h3 class="text-sm font-semibold uppercase text-slate-400 mb-4">Project Ingestion</h3>
+                <button onclick="runSimulation()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    Process Sample Project
+                </button>
+                <p class="text-[10px] text-slate-400 mt-3 text-center italic">Simulating: Residential-Villa-01 (.skp + .pdf)</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-lg border shadow-sm">
+                <h3 class="text-sm font-semibold uppercase text-slate-400 mb-2">Internal Reasoning</h3>
+                <div id="terminal" class="terminal h-80 rounded p-4 text-[11px] overflow-y-auto">
+                    > System Idle. Ready for input...
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-8 space-y-6">
+            <div class="bg-white p-6 rounded-lg border shadow-sm min-h-[600px]">
+                <div class="flex justify-between items-center border-b pb-4 mb-6">
+                    <h2 class="text-lg font-bold">Drafting Audit Results</h2>
+                    <span id="status-tag" class="text-[10px] bg-slate-100 px-2 py-1 rounded">WAITING</span>
+                </div>
+
+                <div id="output-content" class="grid grid-cols-2 gap-6 opacity-30">
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Sheet Annotations</h4>
+                        <div class="border rounded p-3 bg-slate-50 text-xs">
+                            <p class="text-slate-400 italic">Run simulation to generate...</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Code Compliance</h4>
+                        <div class="border rounded p-3 bg-slate-50 text-xs">
+                            <p class="text-slate-400 italic">Run simulation to generate...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function log(text, type='') {
+            const term = document.getElementById('terminal');
+            const div = document.createElement('div');
+            div.className = `log-entry ${type}`;
+            div.innerHTML = `> ${text}`;
+            term.appendChild(div);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        async function runSimulation() {
+            const terminal = document.getElementById('terminal');
+            const output = document.getElementById('output-content');
+            const status = document.getElementById('status-tag');
+            
+            terminal.innerHTML = '';
+            output.classList.add('opacity-30');
+            status.innerText = "PROCESSING";
+            status.className = "text-[10px] bg-blue-100 text-blue-700 px-2 py-1 rounded animate-pulse";
+
+            await new Promise(r => setTimeout(r, 400));
+            log("Opening Residential-Villa-01.skp...");
+            log("Geometric Analysis: Scanning 142 generic 'Groups'...");
+            await new Promise(r => setTimeout(r, 800));
+            
+            log("HEURISTIC TRIGGER: Identified vertical slab (thickness: 6in, orientation: 90deg) as EXTERIOR WALL.", "success");
+            log("HEURISTIC TRIGGER: Identified nested rectangular void as WINDOW ASSEMBLY.", "success");
+            
+            await new Promise(r => setTimeout(r, 1000));
+            log("Visual Parsing: Analyzing floorplan_A101.pdf for room labels...");
+            log("CROSS-REF: Match found. Room ID 'Kitchen' mapped to 3D Coordinates (14, 22, 0).", "success");
+            
+            await new Promise(r => setTimeout(r, 800));
+            log("RAG RETRIEVAL: Querying Hedda_Standards.pdf for 'Kitchen Clearances'...");
+            log("RAG RETRIEVAL: Querying LA_Building_Code_2024 for 'Egress Windows'...");
+            
+            await new Promise(r => setTimeout(r, 600));
+            log("REASONING: Evaluating compliance for Window WIN-01...", "warning");
+            log("Drafting Audit Complete.", "success");
+
+            status.innerText = "COMPLETED";
+            status.className = "text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded";
+            output.classList.remove('opacity-30');
+            renderFinal();
+        }
+
+        function renderFinal() {
+            document.getElementById('output-content').innerHTML = `
+                <div class="space-y-4 fade-in">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Sheet Annotations</h4>
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 space-y-3">
+                        <div>
+                            <p class="text-[10px] font-bold text-indigo-800">Note [Sheet A-101]:</p>
+                            <p class="text-xs text-slate-700">"Verify 48\" clearance at Kitchen Island per Hedda Detail K-01."</p>
+                            <p class="text-[9px] text-slate-400 mt-1">Source: Standard_Templates_AutoCAD.dwg (v2024)</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-indigo-800">Callout [Section 2/A-103]:</p>
+                            <p class="text-xs text-slate-700">"Exterior Wall W01: Apply 1/2\" Gyp Board over 2x6 studs at 16\" O.C."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4 fade-in">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Code Compliance</h4>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4">
+                        <p class="text-[10px] font-bold text-amber-800">L.A. MUNICIPAL CODE FLAG:</p>
+                        <p class="text-xs text-slate-700 mt-1 italic">"Window WIN-01 in Primary Bedroom provides 4.8 sqft of openable area. Minimum requirement for Egress is 5.7 sqft."</p>
+                        <p class="text-[10px] text-amber-600 mt-2 font-semibold underline">Action: Adjust Window sizing or model to meet §91.1030.</p>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                        <p class="text-[10px] font-bold text-green-800">TITLE 24 ENERGY COMPLIANCE:</p>
+                        <p class="text-xs text-slate-700">All fenestration (WIN-01 through WIN-03) meets Climate Zone 9 U-factor requirements (≤ 0.30).</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
